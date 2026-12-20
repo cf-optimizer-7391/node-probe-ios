@@ -1,5 +1,5 @@
-# 节点测活 v1.9 — Codemagic 未签名 IPA（巨魔 TrollStore 安装）
-# 仓库根目录放本文件 + node-probe-ios-v1.9.zip
+# 节点测活 v2.0 — Codemagic 未签名 IPA（巨魔 TrollStore 安装）
+# 仓库根目录放本文件 + node-probe-ios-v2.0.zip
 workflows:
   node-probe:
     name: Node Probe unsigned IPA
@@ -10,8 +10,8 @@ workflows:
       - name: Unzip source
         script: |
           set -e
-          ls -lh node-probe-ios-v1.9.zip
-          unzip -o node-probe-ios-v1.9.zip
+          ls -lh node-probe-ios-v2.0.zip
+          unzip -o node-probe-ios-v2.0.zip
           ls NodeProbe.xcodeproj
       - name: Build .app (unsigned)
         script: |
@@ -34,10 +34,10 @@ workflows:
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
           echo "APP=$APP"
           test -n "$APP"
-          rm -rf Payload node-probe-unsigned-v1.9.ipa
+          rm -rf Payload node-probe-unsigned-v2.0.ipa
           mkdir Payload
           cp -r "$APP" Payload/
-          zip -r node-probe-unsigned-v1.9.ipa Payload
-          ls -lh node-probe-unsigned-v1.9.ipa
+          zip -r node-probe-unsigned-v2.0.ipa Payload
+          ls -lh node-probe-unsigned-v2.0.ipa
     artifacts:
-      - node-probe-unsigned-v1.9.ipa
+      - node-probe-unsigned-v2.0.ipa
